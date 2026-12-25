@@ -1,0 +1,9 @@
+{
+  "workflow": "live-test.yml",
+  "sources": [
+    "ws.parlament.ch (Curia Vista)",
+    "api.openparldata.ch"
+  ],
+  "max_age_hours": 36,
+  "expected_cron": "0 4 * * *"
+}
