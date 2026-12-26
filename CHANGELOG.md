@@ -15,6 +15,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
   `parlament_get_business`, `parlament_get_sessions`, `parlament_get_transcript`, `parlament_get_votes`, `parlament_search_business`, `parlament_search_members`, `parlament_search_transcripts`.
 
+### Behoben
+
+- **Schliessung der Quelle als solche gemeldet.** Über den Jahreswechsel
+  beantwortet das Parlament jede Anfrage mit HTTP 403 und einer Hinweisseite.
+  Die Tools meldeten bloss «API-Anfrage fehlgeschlagen (HTTP 403)». Neu nennt die
+  Meldung die Schliessung und das Jahr der Wiederöffnung und rät von
+  Wiederholungen ab. Jeder andere 403 wird gemeldet wie bisher.
+
 ## [0.4.1] - 2026-09-27
 
 Nachtrag zur Umstellung auf Spec `2026-07-28`: der Server sendet keine

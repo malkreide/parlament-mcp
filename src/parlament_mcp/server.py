@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import asyncio
 import functools
+import re
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from enum import StrEnum
@@ -278,10 +279,39 @@ async def _odata_get(
     return data.get("d", [])
 
 
+# Über den Jahreswechsel schliesst das Parlament seine Webdienste und beantwortet
+# jede Anfrage mit HTTP 403 und einer HTML-Seite («Wir sind im 2027 wieder
+# erreichbar.», aufgezeichnet am 26.12.2026). Erkannt wird sie am Satz, nicht am
+# Status: Ein anderer 403 sagt nichts über eine Schliessung.
+_CLOSURE_NOTICE = re.compile(r"Wir sind\b([^<]{0,60})\bwieder erreichbar")
+
+
+def _closure_message(response: httpx.Response) -> str | None:
+    """Meldung zur Schliessungsseite der Quelle, sonst ``None``.
+
+    Aus dem Antwortkörper geht höchstens die Jahreszahl in die Meldung, nie der
+    Text selbst: Er ist fremd und landet sonst ungeprüft beim Modell.
+    """
+    if response.status_code != 403:
+        return None
+    notice = _CLOSURE_NOTICE.search(response.text)
+    if notice is None:
+        return None
+    year = re.search(r"\b20\d{2}\b", notice.group(1))
+    reopening = f" Laut Hinweisseite der Quelle wieder erreichbar: {year.group()}." if year else ""
+    return (
+        "Fehler: Die Webdienste des Parlaments (ws.parlament.ch) sind vorübergehend "
+        f"geschlossen (HTTP 403).{reopening} An den Parametern liegt es nicht; eine "
+        "Wiederholung hilft erst nach der Wiederöffnung."
+    )
+
+
 def _handle_error(e: Exception) -> str:
     """Einheitliche, handlungsorientierte Fehlermeldungen (auf Deutsch)."""
     if isinstance(e, httpx.HTTPStatusError):
         code = e.response.status_code
+        if closure := _closure_message(e.response):
+            return closure
         if code == 404:
             return "Fehler: Ressource nicht gefunden. Bitte ID oder Parameter prüfen."
         if code == 429:
