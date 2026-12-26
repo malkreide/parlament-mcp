@@ -1,9 +1,9 @@
 {
-  "parlament_get_business": "3e2a96264fd61528414712a6784a7848198bb447f1bddf497a75b6c4306defde",
-  "parlament_get_sessions": "7d704715a2a0104f616fbd11302b956d66690fea588b65bfa8e80c38998cf68b",
-  "parlament_get_transcript": "d2094d0d886e1376e8f78d0522549ab661ffb80221b2d93a86151530e09412ad",
-  "parlament_get_votes": "d5f20eaa18ee89ce6297ef057dddae03e69ad06c759021ba493a7c858c3b1a5b",
-  "parlament_search_business": "fcd6352351b9c3f12cde9c4721830cb3993b245ae6ba6acf13bcf5525dc5fb19",
-  "parlament_search_members": "2cec371d4e693243a9fa3d6a9421f1ae7b626de7f04faf260828f6e2c1b18fc4",
-  "parlament_search_transcripts": "6270b603fdf2774f01efdb3403f723634406fd1e4e68a8f4c7a61ec5cde9ec75"
+  "parlament_get_business": "8eabd9f084617808c81645f8025933dd8aa184243b34c68202089a5da616c477",
+  "parlament_get_sessions": "01c3990845d3bc6da619e83c1703659284aa1d2035dae703ce04de3034e6750e",
+  "parlament_get_transcript": "4600a307639fc5263d3b56172d090f3de81a0eefafe45ce414796870726146fb",
+  "parlament_get_votes": "15f456c9196c00537b6c6746454606a4c77a10abcf40128a9cc91d6037851e6a",
+  "parlament_search_business": "5f995829fdc2e2d7eb0485cf710bfeef244e5698c6f0c0bac92a5e2465d33d25",
+  "parlament_search_members": "99b17de70fd08926889ef27a2b47e948ca2398363130f106ad716cd148d02cfa",
+  "parlament_search_transcripts": "cae966d0ecffca8aa18207e8d7e98d1650ecd63a05f16f0482d3c1ae0ac0d5ad"
 }

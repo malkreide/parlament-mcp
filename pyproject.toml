@@ -32,7 +32,7 @@ dependencies = [
     # `>=1.28.1` breaks every fresh install — CI and `pip install` alike.
     # Migrating to the 2.x API is real work and a decision to take on purpose,
     # not one a resolver should make silently.
-    "mcp[cli]>=2.0.0,<3",
+    "mcp[cli]>=2.4.1,<3",
     "httpx>=0.27.0",
     "pydantic>=2.0.0",
     "pydantic-settings>=2.0.0",
@@ -56,7 +56,7 @@ dev = [
     # Version von Hand setzen" auffangen. Der CI-Schritt ist entfallen.
     # `openparldata-mcp/pyproject.toml` traegt denselben Pin fuer sein eigenes
     # Gate; `test_werkzeug_versionen.py` haelt beide zusammen.
-    "ruff==0.16.9",
+    "ruff==0.17.3",
 ]
 # OTLP-Export für Distributed Tracing (OBS-006). Ohne diese Extra werden Spans
 # erzeugt, aber nicht exportiert (nützlich lokal / in Tests).
