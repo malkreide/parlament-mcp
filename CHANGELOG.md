@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- MCP 2.4.1 omits generated JSON Schema `title` metadata. Compared with MCP 2.2.0,
+  names, descriptions and all other input schema fields are identical. Review the
+  refreshed SEC-022 fingerprints before approving these tools again.
+
+  `parlament_get_business`, `parlament_get_sessions`, `parlament_get_transcript`, `parlament_get_votes`, `parlament_search_business`, `parlament_search_members`, `parlament_search_transcripts`.
+
 ## [0.4.1] - 2026-09-27
 
 Nachtrag zur Umstellung auf Spec `2026-07-28`: der Server sendet keine
